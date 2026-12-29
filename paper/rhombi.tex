@@ -1,0 +1,462 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{tikz}
+\usepackage{microtype,booktabs,array,fancyhdr,xcolor}
+\definecolor{deep}{HTML}{104957}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+  pdftitle={Morse indices of four planar particles with a Mie interaction},
+  pdfcreator={},pdfauthor={},pdfsubject={Rhombic equilibria and the full planar Hessian}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{deep}\textsc{Rhombic equilibria and the planar Hessian}}
+\fancyhead[R]{\small\color{deep}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries\color{deep} Morse indices of four planar particles\\[4pt] with a Mie interaction\par}
+\end{center}
+\begin{abstract}
+We classify rhombic stationary configurations of four free particles and determine
+the inertia of the full planar Hessian for two arbitrary positive exponents.
+A square always exists. It has index zero or one, with a single additional zero
+mode on the transition curve for global minimizers found by Luo.
+The nonsquare branch is nondegenerate modulo rigid motions.
+A strict trapezoid inequality proves both uniqueness of that branch and positivity
+of its axial determinant. A uniform estimate on a four-dimensional subspace
+separates four positive modes from zero in units of the side stiffness.
+We give a Lean~4 verification starting from all six pair interactions.
+\end{abstract}
+
+\section{Equilibria and inertia}
+For distinct $x_i\in\R^2$ let
+\begin{equation}\label{energy}
+ \E(x)=\sum_{1\le i<j\le4}\bigl(|x_i-x_j|^{-P}-c|x_i-x_j|^{-Q}\bigr),
+ \qquad P>Q>0,\quad c>0.
+\end{equation}
+A rhombus of side $\rho>0$ has vertices $\rho(\pm a,0)$ and $\rho(0,\pm b)$
+after translation, rotation and relabelling. We choose the order and variables so that
+\[
+ 0<a\le b,\qquad a^2+b^2=1,\qquad u=4a^2,\qquad v=4b^2=4-u .
+\]
+Thus $u\in(0,2]$ is the squared short diagonal in side units.
+Write
+\begin{equation}\label{parameters}
+ B=1+Q/2,\quad C=1+P/2,\quad d=C-B,\qquad
+ \Delta=C(1+2^B)-B(1+2^C).
+\end{equation}
+The inertia triple counts positive, negative and zero directions, in that order,
+after removing two translations and one rotation. All other planar motions
+are allowed.
+
+\begin{theorem}\label{main}
+Up to rigid motions and relabelling there is exactly one stationary square.
+A nonsquare stationary rhombus exists precisely for $\Delta<0$ and is then unique.
+The complete list and reduced inertias are
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\Delta>0$ & $\Delta=0$ & $\Delta<0$\\
+\midrule
+Square & $(5,0,0)$ & $(4,0,1)$ & $(4,1,0)$\\
+Nonsquare rhombus & absent & absent & $(5,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The square has $u=2$. The nonsquare has $1<u<2$ and solves $f(u)=f(4-u)$,
+where the side at either shape is given by
+\begin{equation}\label{side}
+ f(y)=\frac{1+y^{-C}}{1+y^{-B}},\qquad
+ \rho=\left(\frac{P}{cQ}f(u)\right)^{1/(P-Q)} .
+\end{equation}
+At $\Delta=0$ the extra kernel direction lengthens one diagonal while
+shortening the other at the same rate.
+\end{theorem}
+
+\noindent
+In particular the square for $\Delta<0$ is a saddle. At equality the square
+is a strict local minimum modulo rigid motions, by the global
+uniqueness theorem of Luo~\cite{Luo}. The inertia calculation below does
+not use global minimality.
+
+\newpage
+\section{The transition and prior work}
+Luo~\cite[Theorem~1.1]{Luo} classifies the global minimizers of~\eqref{energy}.
+His threshold $D_{P,Q}$ satisfies
+\[
+ D_{P,Q}-1
+ =2^{-d}\left(1+\frac{d}{B}(1+2^{-B})\right)-1
+ =\frac{\Delta}{B\,2^C}.
+\]
+The geometry of this boundary also follows from Luo's Lemma~3.3.
+Indeed $\Delta$ has the sign of $G(C)-G(B)$ for $G(s)=\log s-\log(1+2^s)$.
+The function $G$ is strictly concave with a maximum at $s_0\in(1,2)$
+and $G(1)=G(3)$. For $1<B<s_0$ there is one transition
+$C_*(B)>s_0$, decreasing with $B$. For $B\ge s_0$ all $C>B$
+give a saddle square.
+
+The stationary shape count also follows from Luo's proof.
+Luo's Lemma~2.3 gives rhombic symmetry for \emph{every} strictly convex
+critical configuration. His force signs put its acute angle above $\pi/3$.
+The optimal scale in his equation~(3.3) is the only stationary scale.
+Consequently his equation~(3.5) and Lemma~3.2 already imply the
+branch count, including the square by symmetry. The strict derivative
+estimate in that lemma also controls the nonsquare shape curvature after
+scale optimization.
+
+Here we compute the second variation with no symmetry imposed on the
+perturbation. In particular we prove strict positivity for motions of the
+two diagonal midpoints relative to each other. Global uniqueness alone
+would allow a flat direction. We also give an independent secant proof of the
+shape count, identify its derivative in the Hessian determinant, and prove
+the quantitative estimate in Theorem~\ref{gap}.
+
+The ambient space matters. Hinde and Berry~\cite{HB} discuss the rhombus
+and square as saddles for the classical four-atom cluster in three
+dimensions. The out-of-plane motion is absent here. In the planar models
+of Rachinskii, Zagvozdkin and Gendelman~\cite{RZG} the particles are
+constrained to lines. Their allowed velocities differ from those in
+Theorem~\ref{main}.
+
+\begin{corollary}\label{ray}
+For the potential $r^{-2p}-2r^{-p}$ there is one threshold $p_*\in(1,2)$.
+It is the unique positive solution of
+\begin{equation}\label{peqn}
+ \frac{2^{p/2}-1}{p/2}=\frac{1+2^{-1-p/2}}{1+p/2}.
+\end{equation}
+The columns of Theorem~\ref{main} correspond respectively to $p<p_*$,
+$p=p_*$ and $p>p_*$. The side length is $f(u)^{1/p}$.
+\end{corollary}
+\begin{proof}
+Put $x=p/2$, so $B=1+x$ and $C=1+2x$. The left side of~\eqref{peqn}
+is a strictly increasing secant slope of the strictly convex function $2^x$.
+The right side decreases strictly. If $g(x)$ is left minus right, then
+$\Delta=-x(1+x)2^{1+x}g(x)$. At $x=1/2$ the inequality $g(x)<0$
+reduces to $11<8\sqrt2$. At $x=1$ we have $g(x)>0$.
+Continuity and strict increase give all the claims.
+\end{proof}
+
+For orientation, bisection of~\eqref{peqn} gives $p_*\simeq1.1428454186$.
+The classical choice $p=6$ lies in the last column. Its square has one
+negative planar mode and its nonsquare rhombus has none.
+
+\section{Balance of the six bonds}
+Measure all displacements in units of the fixed side $\rho$ of the base
+configuration. For a squared distance $y$ in these units, define
+\begin{equation}\label{phi}
+ \lambda=(C-1)\rho^{-P},\qquad k=\frac{cQ}{P}\rho^{P-Q},
+ \qquad F(y)=\frac{y^{1-C}}{C-1}-k\frac{y^{1-B}}{B-1}.
+\end{equation}
+The physical pair energy is $\lambda F(y)$. In taking variations $\rho$
+is a fixed unit of measurement, even for motions that dilate the rhombus.
+
+\newpage
+Write
+\[
+ w(y)=F'(y)=ky^{-B}-y^{-C},\qquad
+ T(y)=yw'(y)=Cy^{-C}-Bky^{-B},\qquad T=T(1).
+\]
+The gradient at $(a,0)$ in displacement coordinates is
+$4\lambda a(w(1)+w(u))(1,0)$. The other horizontal endpoint gives its
+negative. At $(0,b)$ the analogous vertical component is
+$4\lambda b(w(1)+w(v))$. Thus full stationarity is equivalent to
+\begin{equation}\label{bal}
+ w(u)=w(v)=-w(1),\qquad\text{or equivalently}\qquad k=f(u)=f(v).
+\end{equation}
+Since $v\ge2$, we have $0<k<1$ at equilibrium. Hence $u>1$.
+Every shape satisfying the equality in~\eqref{bal} has exactly the
+scale~\eqref{side}. In particular $u=2$ always works.
+
+\section{A secant test for the nonsquare branch}
+For $1\le u<2$ set
+\[
+ U=u^{-B},\quad V=v^{-B},\quad M=u^{-C},\quad N=v^{-C},
+ \qquad K=\frac{M-N}{U-V},\qquad J=(1+V)K-(1+N).
+\]
+Subtracting the two equations for $k$ after clearing denominators gives
+$k=K$. Conversely $J=0$ gives $K=f(v)=f(u)$. To study $J$ along
+$v=4-u$ put
+\[
+ A=C M-BK U,\qquad D=C N-BK V .
+\]
+At a root these are precisely $T(u)$ and $T(v)$. Differentiation gives
+\begin{equation}\label{Jprime}
+ -(U-V)J'(u)=(1+V)\frac{A}{u}+(1+U)\frac{D}{v}.
+\end{equation}
+Indeed $(U-V)K'=-A/u-D/v$ and $J'=(1+V)K'-D/v$.
+
+\begin{lemma}\label{chord}
+The right side of~\eqref{Jprime} is strictly positive throughout
+$1\le u<2$.
+\end{lemma}
+\begin{proof}
+Let $X=\sqrt U$, $Y=\sqrt V$ and $h=2C/B>2$. Then $1\ge X>Y>0$,
+$M=X^h$ and $N=Y^h$. The slope of $t^{C/B}$ from $V$ to $U$
+lies strictly between its endpoint derivatives. In particular
+\begin{equation}\label{squeeze}
+ (C/B)v^{-d}<K<(C/B)u^{-d},\qquad D<0<A.
+\end{equation}
+The function $t\mapsto ht^{h-1}$ is strictly convex on $[Y,X]$.
+Integrating its strict upper chord bound on the interior gives
+\[
+ 2(X^h-Y^h)<h(X-Y)(X^{h-1}+Y^{h-1}).
+\]
+Divide by $X-Y$ and use $K(X+Y)=(X^h-Y^h)/(X-Y)$. The result is
+\[
+ \frac{A}{X}+\frac{D}{Y}
+ =C(X^{h-1}+Y^{h-1})-BK(X+Y)>0 .
+\]
+Finally $X(1+V)-Y(1+U)=(X-Y)(1-XY)>0$. Since $u<v$,
+the positive term $A/X$ acquires the larger multiplier $X(1+V)/u$,
+while $D/Y$ acquires $Y(1+U)/v$. The weighted sum stays positive.
+\end{proof}
+
+\newpage
+Thus $J$ is strictly decreasing. At $u=1$ we have $M=U=1$ and $V>N$,
+so $J(1)=2(V-N)/(1-V)>0$. By~\eqref{squeeze} we can extend continuously
+to $u=2$, where
+\begin{equation}\label{Jend}
+ K(2)=(C/B)2^{-d},\qquad
+ J(2)=(1+2^{-B})(C/B)2^{-d}-(1+2^{-C})=\frac{\Delta}{B\,2^C}.
+\end{equation}
+This proves the existence and uniqueness assertions in Theorem~\ref{main}.
+The square itself was handled separately before division by $U-V$.
+
+\section{The full planar second variation}
+Let $W$ denote a velocity of the four particles in side units. Write
+the velocities of the two horizontal endpoints and the two vertical
+endpoints, respectively, as
+\[
+ g_1\pm(r,t),\qquad g_2\pm(\ell,s),\qquad g_1-g_2=(m,n).
+\]
+These are eight independent real coordinates before discarding the
+common translation. Define
+\begin{equation}\label{shear}
+ z=ar+bs,\qquad H=bt+a\ell,\qquad
+ \mu_x=T a^2+(k-1)/2,\qquad \mu_y=T b^2+(k-1)/2 .
+\end{equation}
+
+\begin{lemma}\label{form}
+At any equilibrium the second derivative along the straight perturbation
+with physical velocity $\rho W$ is $16\lambda\,\mathcal Q(W)$, where
+\begin{equation}\label{Q}
+ \mathcal Q(W)=
+ Tz^2+T(u)r^2+T(v)s^2+T H^2+\mu_x m^2+\mu_y n^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A bond with vector $R$, squared length $y$ and velocity difference $e$
+contributes, after division by $\lambda$,
+\begin{equation}\label{bond}
+ 2w(y)|e|^2+4\frac{T(y)}{y}(R\cdot e)^2 .
+\end{equation}
+For a side joining endpoints of signs $\epsilon,\eta\in\{1,-1\}$ we have
+$R=(\epsilon a,-\eta b)$ and $e=(m,n)+\epsilon(r,t)-\eta(\ell,s)$.
+In particular $R\cdot e=z-\epsilon\eta H+\epsilon a m-\eta b n$.
+On summing over both signs all mixed terms cancel, giving
+\[
+ \sum_{\rm sides}(R\cdot e)^2=4(z^2+H^2+a^2m^2+b^2n^2),\qquad
+ \sum_{\rm sides}|e|^2=4(m^2+n^2+r^2+t^2+\ell^2+s^2).
+\]
+The two diagonals together contribute
+\[
+ 8w(u)(r^2+t^2)+8w(v)(\ell^2+s^2)+16T(u)r^2+16T(v)s^2 .
+\]
+Equation~\eqref{bal} cancels the four half-difference squares in the
+$w$ terms. Using $w(1)=k-1$ now gives~\eqref{Q}.
+\end{proof}
+
+The transformation $(t,\ell)\mapsto (at-b\ell,H)$ is orthogonal.
+The missing first coordinate represents rotation, since $(t,\ell)=(a,-b)$
+is the infinitesimal unit angular motion. The common translation and
+this rotation span the three-dimensional space of rigid velocities.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  move/.style={->,line width=1.05pt,deep},shapeedge/.style={black!48,line width=.55pt}]
+  \foreach \i/\lab in {0/Axial change,1/Midpoint shift,2/Shear,3/Rotation}{
+    \begin{scope}[xshift=\i*3.8cm]
+      \draw[shapeedge] (.75,0)--(0,1)--(-.75,0)--(0,-1)--cycle;
+      \draw[black!25,densely dashed] (-.75,0)--(.75,0) (0,-1)--(0,1);
+      \foreach \s in {-1,1}{
+        \ifcase\i
+          \draw[move] (.75*\s,0)--(.31*\s,0);
+          \draw[move] (0,\s)--(0,1.33*\s);
+        \or
+          \draw[move] (.75*\s,0)--++(.49,0);
+          \draw[move] (0,\s)--++(-.49,0);
+        \or
+          \draw[move] (.75*\s,0)--++(0,.60*\s);
+          \draw[move] (0,\s)--++(.45*\s,0);
+        \or
+          \draw[move] (.75*\s,0)--++(0,.45*\s);
+          \draw[move] (0,\s)--++(-.60*\s,0);
+        \fi
+        \fill (.75*\s,0) circle(1.6pt);
+        \fill (0,\s) circle(1.6pt);
+      }
+      \node[font=\small] at (0,-1.68) {\lab};
+    \end{scope}
+  }
+\end{tikzpicture}\\[-1pt]
+{\small\color{deep}Representative velocities. Only the last is a rigid motion.}
+\end{center}
+
+
+\newpage
+\section{Signs and a quantitative bound}
+Let $R_0$ be the value of the axial block of~\eqref{Q} on the unit
+radial direction $(r,s)=(a,b)$, so
+$R_0=T+a^2 T(u)+b^2 T(v)$.
+At equilibrium, for $y\in\{u,v\}$, equation~\eqref{bal} gives
+\begin{equation}\label{stiffsum}
+ T+T(y)=dk(1+y^{-B})=d(1+y^{-C}).
+\end{equation}
+Consequently $R_0=d(1+a^2u^{-C}+b^2v^{-C})>d$.
+
+\begin{theorem}\label{gap}
+Every stationary rhombus satisfies
+\begin{equation}\label{bounds}
+ d<T<2d,\qquad \mu_y\ge\mu_x>T/4,\qquad R_0>T/2 .
+\end{equation}
+On a four-dimensional subspace orthogonal to the rigid motions, the
+second variation on a nonzero physical velocity $\xi$ is strictly greater
+than $(4\lambda T/\rho^2)|\xi|^2$.
+\end{theorem}
+\begin{proof}
+The short diagonal gives
+\[
+ (1-k)(1+u^B)=1-u^{-d}\le d\log u .
+\]
+Using $1+u^B>2$ and $\log u\le u-1$ gives $2(1-k)\le d(u-1)$.
+Also $B\log u<1+u^B$, so $B(1-k)<d$.
+Now $T=d+B(1-k)\in(d,2d)$ and
+$4\mu_x=Tu-2(1-k)\ge T+(T-d)(u-1)>T$.
+The other inequalities follow from $b\ge a$ and $R_0>d$.
+
+Take $g_1=-g_2=(m,n)/2$, $(r,s)=Z(a,b)$ and
+$(t,\ell)=H(b,a)$. Then $|W|^2=m^2+n^2+2Z^2+2H^2$ and
+$\mathcal Q(W)=\mu_xm^2+\mu_y n^2+R_0 Z^2+T H^2$.
+This is strictly greater than $T|W|^2/4$ for $W\ne0$.
+Set $\xi=\rho W$ and use Lemma~\ref{form}.
+\end{proof}
+
+\subsection*{The remaining sign}
+In $(r,s)$ the symmetric axial matrix is
+\[
+ L=\diag(T(u),T(v))+T\begin{pmatrix}a\\ b\end{pmatrix}
+                               \begin{pmatrix}a& b\end{pmatrix}.
+\]
+Using $a^2+b^2=1$ and~\eqref{stiffsum}, expand its determinant as
+\begin{align*}
+ \det L
+ &= b^2T(u)(T+T(v))+a^2T(v)(T+T(u))\\
+ &=dk\bigl[b^2(1+V)T(u)+a^2(1+U)T(v)\bigr].
+\end{align*}
+For a nonsquare equilibrium, $k=K$, so~\eqref{Jprime} yields
+\begin{equation}\label{det}
+ \det L=-\frac{dk\,uv}{4}(U-V)J'(u)>0 .
+\end{equation}
+Since $R_0>0$, the axial block is positive definite.
+For the square the two eigenvalues of $L$ are $T+T(2)>0$ and
+$T(2)$. By~\eqref{Jend} and $k=f(2)$,
+\[
+ T(2)=B2^{-B}\bigl((C/B)2^{-d}-k\bigr)
+     =\frac{B2^{-B}}{1+2^{-B}}\,\frac{\Delta}{B\,2^C}.
+\]
+The second eigenvector is $(1,-1)$. Theorem~\ref{gap} gives positivity on
+the midpoint and shear blocks, completing the proof of Theorem~\ref{main}.
+
+\newpage
+\section{Spectrum and formal verification}
+With the ordinary Euclidean metric on physical velocities, the five
+entries in the reduced spectrum, counted with multiplicity, are
+\begin{equation}\label{spec}
+ \frac{16\lambda}{\rho^2}
+ \left\{\mu_x,\ \mu_y,\ \frac{T}{2},\
+          \frac{\lambda_{\min}(L)}2,\ \frac{\lambda_{\max}(L)}2\right\}.
+\end{equation}
+Indeed, on the orthogonal complement of the rigid motions, $g_1=-g_2$
+and $at-b\ell=0$. There $|W|^2=m^2+n^2+2(H^2+r^2+s^2)$.
+This accounts for the factors of two. In particular the larger axial
+eigenvalue of $L$ is at least $R_0$, and at least four entries
+in~\eqref{spec} exceed $4\lambda T/\rho^2$.
+
+\subsection*{What the Lean proof checks}
+The accompanying file \lean{Mie.lean} works over the real numbers in
+Lean~4 with mathlib. The earlier LeanLJ project~\cite{LeanLJ} treats
+energy evaluation with periodic boundaries. The present development
+starts from a finite sum of six bonds without periodic images.
+
+The type \lean{Four} stores four pairs of real numbers. In
+\lean{landscape}, a displacement $W$ means a physical displacement $\rho W$.
+The formal Hessian is the Fr\'echet derivative of the Fr\'echet derivative
+at zero. The proof establishes twice continuous differentiability there.
+The certificate \lean{InertiaCertificate} supplies an invertible linear
+change of all eight coordinates. The first three map to the specified
+rigid velocities and the diagonal quadratic form in the other five has
+coefficients
+\[
+ h_1,\quad h_2,\quad h_3,\quad h_4,\quad h_5\,\sigma,
+ \qquad h_i>0,\qquad
+ \sigma=\begin{cases}\Delta&u=2,\\1&u<2.\end{cases}
+\]
+This is a congruence certificate for inertia. The axial change completes
+the square using $R_0>0$. Its final coefficient before common scaling
+is $\det L/R_0$. Formula~\eqref{spec} instead uses orthogonal coordinates.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.40\linewidth}p{.56\linewidth}@{}}
+\toprule
+Mathematical statement & Declarations in the namespace \lean{Mie}\\
+\midrule
+Coverage and normalized shape & \lean{covers}, \lean{frame\_unique}, \lean{realize}\\
+Secant and monotonicity & \lean{trapezoid}, \lean{test\_pos}, \lean{level\_anti}\\
+Stationarity and branch count & \lean{general\_mie}, \lean{original}, \lean{threshold}\\
+Full Hessian and congruence & \lean{normal\_jet}, \lean{hessian\_iff}, \lean{original\_hessian}\\
+Coefficient bounds and subspace & \lean{block\_bounds}, \lean{modes\_norm}, \lean{four\_mode\_bound}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The subspace estimate records the weak inequality, with the strict coefficient
+bounds proved separately. The spectral reading of the blocks, the decimal
+approximation and the discussion of Luo's global theorem are outside the
+formal statements.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{Luo} S. Luo. How to arrange four points in the plane.
+\href{https://arxiv.org/abs/2611.16990v1}{arXiv:2611.16990v1} (2026).
+\bibitem{HB} R. J. Hinde and R. S. Berry.
+Chaotic dynamics in small inert gas clusters: The influence of potential energy saddles.
+\href{https://doi.org/10.1063/1.465201}{\emph{J. Chem. Phys.} \textbf{99}, 2942--2963 (1993)}.
+\bibitem{RZG} D. Rachinskii, A. Zagvozdkin and O. Gendelman.
+Hysteresis resulting from Lennard-Jones interactions.
+\href{https://arxiv.org/abs/2309.09356}{arXiv:2309.09356} (2023).
+\bibitem{LeanLJ} E. D. Ugwuanyi, C. T. Jones, J. Velkey and T. R. Josephson.
+Benchmarking energy calculations using formal proofs.
+\href{https://arxiv.org/abs/2505.09095}{arXiv:2505.09095} (2025).
+\end{thebibliography}
+\endgroup
+\end{document}
